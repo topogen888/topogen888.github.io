@@ -50,17 +50,99 @@ test('More Results links all 20 titled videos and JPEG posters in both entries',
       assert.ok(card.indexOf(`<h3>${title}</h3>`) < card.indexOf('<video '));
       assert.ok(card.includes(`<h3>${title}</h3>`));
       const video = card.match(/<video\b[^>]*>/)[0];
-      assert.ok(video.includes(`src="${base}media/more-results/${stem}.mp4"`));
-      assert.ok(video.includes(`poster="${base}media/more-results/${stem}.jpg"`));
+      assert.ok(video.includes(`src="${base}media/more-results/${stem}.mp4?v=20261207-opt"`));
+      assert.ok(video.includes(`poster="${base}media/more-results/${stem}.jpg?v=20261207-opt"`));
       for (const attr of ['controls', 'muted', 'loop', 'playsinline']) assert.match(video.toLowerCase(), new RegExp(`\\b${attr}\\b`));
       assert.match(video, /preload="none"/);
       assert.match(video, new RegExp(`aria-label="${title}"`));
     }
     assert.ok(source.includes(`${base}images/comparison-table.png?v=20261207`));
   }
+  assert.match(readFileSync(resolve(site, 'index.html'), 'utf8'), /static-gallery\.js\?v=20261207-opt/);
+  assert.match(readFileSync(resolve(site, 'public/static-gallery.js'), 'utf8'), /more-results\.js\?v=20261207-opt/);
 });
 
-function moreResultsFixture() {
+// Inspect container metadata directly so this suite needs no globally installed ffprobe.
+function boxes(buffer, start = 0, end = buffer.length) {
+  const result = [];
+  while (start < end) {
+    assert.ok(start + 8 <= end, 'Truncated MP4 box header');
+    let size = buffer.readUInt32BE(start);
+    let header = 8;
+    if (size === 1) { size = Number(buffer.readBigUInt64BE(start + 8)); header = 16; }
+    if (size === 0) size = end - start;
+    assert.ok(size >= header && start + size <= end, 'Invalid MP4 box size');
+    result.push({ type: buffer.toString('ascii', start + 4, start + 8), start, data: start + header, end: start + size });
+    start += size;
+  }
+  return result;
+}
+
+function jpegDimensions(buffer) {
+  let offset = 2;
+  while (offset < buffer.length) {
+    assert.equal(buffer[offset++], 0xff);
+    const marker = buffer[offset++];
+    const length = buffer.readUInt16BE(offset);
+    if ([0xc0, 0xc1, 0xc2].includes(marker)) {
+      return [buffer.readUInt16BE(offset + 5), buffer.readUInt16BE(offset + 3)];
+    }
+    assert.notEqual(marker, 0xda, 'Missing JPEG dimensions before scan');
+    offset += length;
+  }
+  assert.fail('Missing JPEG frame');
+}
+
+test('More Results is lightweight faststart H.264 at 270×422 and 15fps with no audio and unchanged speed', () => {
+  const originalDurations = {
+    bi_block2: 21.9, bi_block3: 33.1, bi_build: 35.9, bi_build2: 35.4,
+    bi_debuild: 35.7, bi_debuild2: 36, bi_debuild3: 35.3,
+    bi_knock: 32, bi_knock2: 52, bi_knock3: 54, bi_knock4: 54.45, bi_knock5: 64.9,
+    bi_pour: 33, bi_pour2: 43.8, bi_rebuild: 30, bi_rebuild2: 42,
+    bi_stir: 37, bi_stir2: 56, bi_stir3: 63, bi_sweep2: 45,
+  };
+  let total = 0;
+  for (const [stem, duration] of Object.entries(originalDurations)) {
+    const buffer = readFileSync(resolve(media, 'more-results', `${stem}.mp4`));
+    total += buffer.length;
+    const top = boxes(buffer);
+    const moov = top.find(box => box.type === 'moov');
+    const mdat = top.find(box => box.type === 'mdat');
+    assert.ok(moov && mdat && moov.end <= mdat.start, `${stem}: faststart`);
+    const children = box => boxes(buffer, box.data, box.end);
+    const child = (box, type) => {
+      const found = children(box).find(box => box.type === type);
+      assert.ok(found, `${stem}: missing ${type}`);
+      return found;
+    };
+    const tracks = children(moov).filter(box => box.type === 'trak');
+    assert.equal(tracks.length, 1, `${stem}: only a video track`);
+    const mdia = child(tracks[0], 'mdia');
+    assert.equal(buffer.toString('ascii', child(mdia, 'hdlr').data + 8, child(mdia, 'hdlr').data + 12), 'vide');
+    const mdhd = child(mdia, 'mdhd');
+    assert.equal(buffer[mdhd.data], 0);
+    const timescale = buffer.readUInt32BE(mdhd.data + 12);
+    const seconds = buffer.readUInt32BE(mdhd.data + 16) / timescale;
+    assert.ok(Math.abs(seconds - duration) <= 1 / 15 + 0.01, `${stem}: preserved duration`);
+    const stbl = child(child(mdia, 'minf'), 'stbl');
+    const stsd = child(stbl, 'stsd');
+    const entries = boxes(buffer, stsd.data + 8, stsd.end);
+    assert.equal(entries.length, 1);
+    const avc = entries[0];
+    assert.equal(avc.type, 'avc1', `${stem}: H.264`);
+    assert.deepEqual([buffer.readUInt16BE(avc.data + 24), buffer.readUInt16BE(avc.data + 26)], [270, 422]);
+    assert.ok(boxes(buffer, avc.data + 78, avc.end).some(box => box.type === 'avcC'), 'H.264 decoder configuration');
+    const stts = child(stbl, 'stts');
+    const count = buffer.readUInt32BE(stts.data + 4);
+    for (let i = 0; i < count; i++) assert.equal(timescale / buffer.readUInt32BE(stts.data + 12 + i * 8), 15);
+    const poster = readFileSync(resolve(media, 'more-results', `${stem}.jpg`));
+    assert.deepEqual(jpegDimensions(poster), [270, 422]);
+    assert.ok(poster.length < 30_000, `${stem}: lightweight poster`);
+  }
+  assert.ok(total < 25_000_000, `More Results MP4 total: ${total} bytes`);
+});
+
+function moreResultsFixture({ reduced = false, observer = true } = {}) {
   class Button extends EventTarget {
     textContent = 'Play all';
     attributes = { 'aria-pressed': 'false' };
@@ -72,10 +154,17 @@ function moreResultsFixture() {
     paused = true;
     plays = 0;
     rejectPlayback = false;
+    throwPlayback = false;
+    deferPlayback = false;
+    resolvePlayback = null;
     play() {
       assert.equal(this.muted, true);
       this.plays++;
+      if (this.throwPlayback) throw new Error('NotSupportedError');
       if (this.rejectPlayback) return Promise.reject(new Error('NotAllowedError'));
+      if (this.deferPlayback) return new Promise(resolve => {
+        this.resolvePlayback = () => { this.paused = false; this.dispatchEvent(new Event('play')); resolve(); };
+      });
       this.paused = false;
       this.dispatchEvent(new Event('play'));
       return Promise.resolve();
@@ -87,12 +176,29 @@ function moreResultsFixture() {
   }
   const button = new Button();
   const videos = Array.from({ length: 20 }, () => new Video());
-  const cleanup = mountMoreResults({ querySelector: () => button, querySelectorAll: () => videos });
-  return { button, videos, cleanup, click: () => button.dispatchEvent(new Event('click')) };
+  const motion = new EventTarget();
+  motion.matches = reduced;
+  let intersection;
+  let disconnected = false;
+  const root = { querySelector: () => button, querySelectorAll: () => videos, ownerDocument: { defaultView: {
+    matchMedia(query) { assert.equal(query, '(prefers-reduced-motion: reduce)'); return motion; },
+    IntersectionObserver: observer ? class {
+      constructor(callback, options) { intersection = callback; assert.equal(options.rootMargin, '0px'); }
+      observe(target) { assert.equal(target, root); }
+      disconnect() { disconnected = true; }
+    } : undefined,
+  } } };
+  const cleanup = mountMoreResults(root);
+  return {
+    button, videos, cleanup, click: () => button.dispatchEvent(new Event('click')),
+    viewport: visible => intersection([{ target: root, isIntersecting: visible }]),
+    motion: reduced => { motion.matches = reduced; motion.dispatchEvent(new Event('change')); },
+    disconnected: () => disconnected,
+  };
 }
 
 test('More Results plays and pauses all 20 muted clips and tracks native controls', async () => {
-  const f = moreResultsFixture();
+  const f = moreResultsFixture({ observer: false });
   try {
     assert.ok(f.videos.every(video => video.plays === 0));
     f.click();
@@ -109,6 +215,7 @@ test('More Results plays and pauses all 20 muted clips and tracks native control
     assert.ok(f.videos.every(video => video.paused));
     f.click();
     f.videos.forEach(video => video.pause());
+    await tick();
     assert.equal(f.button.textContent, 'Play all');
   } finally { f.cleanup(); }
   const plays = f.videos.map(video => video.plays);
@@ -118,7 +225,7 @@ test('More Results plays and pauses all 20 muted clips and tracks native control
 });
 
 test('More Results recovers from rejected playback and permits immediate pause', async () => {
-  const f = moreResultsFixture();
+  const f = moreResultsFixture({ observer: false });
   try {
     f.videos.forEach(video => { video.rejectPlayback = true; });
     f.click();
@@ -140,6 +247,103 @@ test('More Results recovers from rejected playback and permits immediate pause',
     assert.ok(f.videos.every(video => video.paused));
   } finally { f.cleanup(); }
   assert.equal(typeof mountMoreResults(null), 'function');
+});
+
+test('More Results autoplays only in view and preserves manual pause and play across scrolling', async () => {
+  const f = moreResultsFixture();
+  try {
+    assert.ok(f.videos.every(video => video.plays === 0));
+    f.viewport(false);
+    assert.ok(f.videos.every(video => video.plays === 0));
+    f.viewport(true);
+    await tick();
+    assert.ok(f.videos.every(video => !video.paused && video.muted && video.loop && video.playsInline));
+    assert.equal(f.button.textContent, 'Pause all');
+    f.viewport(false);
+    assert.ok(f.videos.every(video => video.paused));
+    assert.equal(f.button.textContent, 'Play all');
+    f.viewport(true);
+    await tick();
+    f.click();
+    f.viewport(false);
+    f.viewport(true);
+    await tick();
+    assert.ok(f.videos.every(video => video.paused));
+    assert.equal(f.button.getAttribute('aria-pressed'), 'false');
+    f.click();
+    await tick();
+    f.viewport(false);
+    assert.ok(f.videos.every(video => video.paused));
+    f.viewport(true);
+    await tick();
+    assert.ok(f.videos.every(video => !video.paused));
+  } finally { f.cleanup(); }
+  assert.ok(f.disconnected());
+  const plays = f.videos.map(video => video.plays);
+  f.viewport(true);
+  f.motion(false);
+  f.click();
+  assert.deepEqual(f.videos.map(video => video.plays), plays);
+});
+
+test('More Results respects reduced motion, its live changes, and explicit Play all', async () => {
+  const f = moreResultsFixture({ reduced: true });
+  try {
+    f.viewport(true);
+    await tick();
+    assert.ok(f.videos.every(video => video.plays === 0));
+    f.motion(false);
+    await tick();
+    assert.ok(f.videos.every(video => !video.paused));
+    f.motion(true);
+    assert.ok(f.videos.every(video => video.paused));
+    f.click();
+    await tick();
+    assert.ok(f.videos.every(video => !video.paused));
+    f.viewport(false);
+    f.viewport(true);
+    await tick();
+    assert.ok(f.videos.every(video => !video.paused));
+    f.click();
+    f.motion(false);
+    f.viewport(false);
+    f.viewport(true);
+    assert.ok(f.videos.every(video => video.paused));
+  } finally { f.cleanup(); }
+});
+
+test('More Results handles blocked or throwing viewport playback without claiming to play', async () => {
+  const f = moreResultsFixture();
+  try {
+    f.videos.forEach(video => { video.rejectPlayback = true; });
+    f.videos[0].throwPlayback = true;
+    f.viewport(true);
+    await tick();
+    assert.ok(f.videos.every(video => video.paused));
+    assert.equal(f.button.textContent, 'Play all');
+    f.videos.forEach(video => { video.rejectPlayback = false; video.throwPlayback = false; });
+    f.click();
+    await tick();
+    assert.ok(f.videos.every(video => !video.paused));
+  } finally { f.cleanup(); }
+});
+
+test('More Results cancels late play resolutions after pause, viewport exit, or cleanup', async () => {
+  for (const stop of ['pause', 'viewport', 'cleanup']) {
+    const f = moreResultsFixture();
+    try {
+      f.videos.forEach(video => { video.deferPlayback = true; });
+      f.viewport(true);
+      assert.equal(f.button.textContent, 'Pause all');
+      if (stop === 'pause') f.click();
+      if (stop === 'viewport') f.viewport(false);
+      if (stop === 'cleanup') f.cleanup();
+      f.videos.forEach(video => video.resolvePlayback());
+      await tick();
+      assert.ok(f.videos.every(video => video.paused), stop);
+      if (stop !== 'cleanup') assert.equal(f.button.textContent, 'Play all');
+    } finally { f.cleanup(); }
+  }
 });
 
 test('all scene recordings have matching viewer metadata and both entries share the PDF abstract', () => {

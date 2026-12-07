@@ -162,83 +162,83 @@ export default function Home() {
           <div id="more-results-grid" className="more-results-grid">
             <article className="media-card">
               <h3>Block1</h3>
-              <div className="video-frame"><video src="media/more-results/bi_block2.mp4" poster="media/more-results/bi_block2.jpg" controls muted loop playsInline preload="none" aria-label="Block1" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_block2.mp4?v=20261207-opt" poster="media/more-results/bi_block2.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Block1" /></div>
             </article>
             <article className="media-card">
               <h3>Block2</h3>
-              <div className="video-frame"><video src="media/more-results/bi_block3.mp4" poster="media/more-results/bi_block3.jpg" controls muted loop playsInline preload="none" aria-label="Block2" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_block3.mp4?v=20261207-opt" poster="media/more-results/bi_block3.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Block2" /></div>
             </article>
             <article className="media-card">
               <h3>Build1</h3>
-              <div className="video-frame"><video src="media/more-results/bi_build.mp4" poster="media/more-results/bi_build.jpg" controls muted loop playsInline preload="none" aria-label="Build1" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_build.mp4?v=20261207-opt" poster="media/more-results/bi_build.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Build1" /></div>
             </article>
             <article className="media-card">
               <h3>Build2</h3>
-              <div className="video-frame"><video src="media/more-results/bi_build2.mp4" poster="media/more-results/bi_build2.jpg" controls muted loop playsInline preload="none" aria-label="Build2" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_build2.mp4?v=20261207-opt" poster="media/more-results/bi_build2.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Build2" /></div>
             </article>
             <article className="media-card">
               <h3>Debuild1</h3>
-              <div className="video-frame"><video src="media/more-results/bi_debuild.mp4" poster="media/more-results/bi_debuild.jpg" controls muted loop playsInline preload="none" aria-label="Debuild1" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_debuild.mp4?v=20261207-opt" poster="media/more-results/bi_debuild.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Debuild1" /></div>
             </article>
             <article className="media-card">
               <h3>Debuild2</h3>
-              <div className="video-frame"><video src="media/more-results/bi_debuild2.mp4" poster="media/more-results/bi_debuild2.jpg" controls muted loop playsInline preload="none" aria-label="Debuild2" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_debuild2.mp4?v=20261207-opt" poster="media/more-results/bi_debuild2.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Debuild2" /></div>
             </article>
             <article className="media-card">
               <h3>Debuild3</h3>
-              <div className="video-frame"><video src="media/more-results/bi_debuild3.mp4" poster="media/more-results/bi_debuild3.jpg" controls muted loop playsInline preload="none" aria-label="Debuild3" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_debuild3.mp4?v=20261207-opt" poster="media/more-results/bi_debuild3.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Debuild3" /></div>
             </article>
             <article className="media-card">
               <h3>Knock1</h3>
-              <div className="video-frame"><video src="media/more-results/bi_knock.mp4" poster="media/more-results/bi_knock.jpg" controls muted loop playsInline preload="none" aria-label="Knock1" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_knock.mp4?v=20261207-opt" poster="media/more-results/bi_knock.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Knock1" /></div>
             </article>
             <article className="media-card">
               <h3>Knock2</h3>
-              <div className="video-frame"><video src="media/more-results/bi_knock2.mp4" poster="media/more-results/bi_knock2.jpg" controls muted loop playsInline preload="none" aria-label="Knock2" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_knock2.mp4?v=20261207-opt" poster="media/more-results/bi_knock2.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Knock2" /></div>
             </article>
             <article className="media-card">
               <h3>Knock3</h3>
-              <div className="video-frame"><video src="media/more-results/bi_knock3.mp4" poster="media/more-results/bi_knock3.jpg" controls muted loop playsInline preload="none" aria-label="Knock3" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_knock3.mp4?v=20261207-opt" poster="media/more-results/bi_knock3.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Knock3" /></div>
             </article>
             <article className="media-card">
               <h3>Knock4</h3>
-              <div className="video-frame"><video src="media/more-results/bi_knock4.mp4" poster="media/more-results/bi_knock4.jpg" controls muted loop playsInline preload="none" aria-label="Knock4" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_knock4.mp4?v=20261207-opt" poster="media/more-results/bi_knock4.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Knock4" /></div>
             </article>
             <article className="media-card">
               <h3>Knock5</h3>
-              <div className="video-frame"><video src="media/more-results/bi_knock5.mp4" poster="media/more-results/bi_knock5.jpg" controls muted loop playsInline preload="none" aria-label="Knock5" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_knock5.mp4?v=20261207-opt" poster="media/more-results/bi_knock5.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Knock5" /></div>
             </article>
             <article className="media-card">
               <h3>Pour1</h3>
-              <div className="video-frame"><video src="media/more-results/bi_pour.mp4" poster="media/more-results/bi_pour.jpg" controls muted loop playsInline preload="none" aria-label="Pour1" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_pour.mp4?v=20261207-opt" poster="media/more-results/bi_pour.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Pour1" /></div>
             </article>
             <article className="media-card">
               <h3>Pour2</h3>
-              <div className="video-frame"><video src="media/more-results/bi_pour2.mp4" poster="media/more-results/bi_pour2.jpg" controls muted loop playsInline preload="none" aria-label="Pour2" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_pour2.mp4?v=20261207-opt" poster="media/more-results/bi_pour2.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Pour2" /></div>
             </article>
             <article className="media-card">
               <h3>Rebuild1</h3>
-              <div className="video-frame"><video src="media/more-results/bi_rebuild.mp4" poster="media/more-results/bi_rebuild.jpg" controls muted loop playsInline preload="none" aria-label="Rebuild1" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_rebuild.mp4?v=20261207-opt" poster="media/more-results/bi_rebuild.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Rebuild1" /></div>
             </article>
             <article className="media-card">
               <h3>Rebuild2</h3>
-              <div className="video-frame"><video src="media/more-results/bi_rebuild2.mp4" poster="media/more-results/bi_rebuild2.jpg" controls muted loop playsInline preload="none" aria-label="Rebuild2" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_rebuild2.mp4?v=20261207-opt" poster="media/more-results/bi_rebuild2.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Rebuild2" /></div>
             </article>
             <article className="media-card">
               <h3>Stir1</h3>
-              <div className="video-frame"><video src="media/more-results/bi_stir.mp4" poster="media/more-results/bi_stir.jpg" controls muted loop playsInline preload="none" aria-label="Stir1" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_stir.mp4?v=20261207-opt" poster="media/more-results/bi_stir.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Stir1" /></div>
             </article>
             <article className="media-card">
               <h3>Stir2</h3>
-              <div className="video-frame"><video src="media/more-results/bi_stir2.mp4" poster="media/more-results/bi_stir2.jpg" controls muted loop playsInline preload="none" aria-label="Stir2" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_stir2.mp4?v=20261207-opt" poster="media/more-results/bi_stir2.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Stir2" /></div>
             </article>
             <article className="media-card">
               <h3>Stir3</h3>
-              <div className="video-frame"><video src="media/more-results/bi_stir3.mp4" poster="media/more-results/bi_stir3.jpg" controls muted loop playsInline preload="none" aria-label="Stir3" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_stir3.mp4?v=20261207-opt" poster="media/more-results/bi_stir3.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Stir3" /></div>
             </article>
             <article className="media-card">
               <h3>Sweep1</h3>
-              <div className="video-frame"><video src="media/more-results/bi_sweep2.mp4" poster="media/more-results/bi_sweep2.jpg" controls muted loop playsInline preload="none" aria-label="Sweep1" /></div>
+              <div className="video-frame"><video src="media/more-results/bi_sweep2.mp4?v=20261207-opt" poster="media/more-results/bi_sweep2.jpg?v=20261207-opt" controls muted loop playsInline preload="none" aria-label="Sweep1" /></div>
             </article>
           </div>
         </div>
