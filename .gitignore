@@ -1,6 +1,8 @@
 # Publish the static website and its verification scripts only.
 /app/*
 !/app/globals.css
+!/app/page.tsx
+!/app/more-results-toggle.tsx
 /public/og.png
 /public/images/bigen-logo.png
 /public/images/bigen-wordmark.png
