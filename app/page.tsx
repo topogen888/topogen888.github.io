@@ -121,8 +121,18 @@ export default function Home() {
           <div className="section-heading"><span>03</span><h2>Method</h2></div>
           <p className="section-intro">From temporal structure to multi-solution data and skill-guided policy learning.</p>
           <div className="method-figure">
-            <div className="diagram-motion">
-              <img src="images/method-pipeline-panels.webp" width="2980" height="1192" alt="Topology modeling identifies skill dependencies. Scheduling, collision avoidance and augmentation generate data for policy training and evaluation." />
+            <div className="diagram-motion method-steps" role="img" aria-label="Topology modeling extracts skills and builds a dependency graph. Scheduling, avoidance, sorting and augmentation generate training data. The VSA policy is evaluated in simulation and in the real world.">
+              <img src="images/method/perception.webp" width="1102" height="1151" alt="" />
+              <img src="images/method/skill-extraction.webp" width="1035" height="453" alt="" />
+              <img src="images/method/topology.webp" width="1036" height="383" alt="" />
+              <img src="images/method/scheduler.webp" width="1274" height="1151" alt="" />
+              <img src="images/method/avoidance.webp" width="1168" height="390" alt="" />
+              <img src="images/method/sorting.webp" width="687" height="362" alt="" />
+              <img src="images/method/augmentation.webp" width="509" height="334" alt="" />
+              <img src="images/method/inputs.webp" width="664" height="1151" alt="" />
+              <img src="images/method/policy.webp" width="572" height="137" alt="" />
+              <img src="images/method/simulation.webp" width="576" height="366" alt="" />
+              <img src="images/method/real-world.webp" width="575" height="330" alt="" />
             </div>
           </div>
           <div className="contribution-grid">

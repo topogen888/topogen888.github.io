@@ -93,7 +93,7 @@ function jpegDimensions(buffer) {
   assert.fail('Missing JPEG frame');
 }
 
-test('More Results is lightweight faststart H.264 at 270×422 and 15fps with no audio and unchanged speed', () => {
+test('More Results is lightweight faststart H.264 at 270脳422 and 15fps with no audio and unchanged speed', () => {
   const originalDurations = {
     bi_block2: 21.9, bi_block3: 33.1, bi_build: 35.9, bi_build2: 35.4,
     bi_debuild: 35.7, bi_debuild2: 36, bi_debuild3: 35.3,
@@ -371,16 +371,19 @@ test('paper diagrams load layered artwork and only animate with motion enabled',
     const page = readFileSync(resolve(site, entry), 'utf8');
     assert.match(page, /diagram-motion\.js/);
     assert.doesNotMatch(page, /-animated\.gif/);
-    for (const name of ['overview', 'method-pipeline']) {
-      const file = 'images/' + name + '-panels.webp';
-      assert.ok(page.includes(file));
-      assert.ok(existsSync(resolve(site, 'public', file)));
-    }
+    assert.ok(page.includes('images/overview-panels.webp'));
+    const steps = [...page.matchAll(/images\/method\/([\w-]+)\.webp/g)].map(match => match[1]);
+    assert.deepEqual(steps, [
+      'perception', 'skill-extraction', 'topology',
+      'scheduler', 'avoidance', 'sorting', 'augmentation',
+      'inputs', 'policy', 'simulation', 'real-world',
+    ]);
+    steps.forEach((name, i) => {
+      assert.ok(existsSync(resolve(site, 'public/images/method', name + '.webp')));
+      assert.ok(css.includes('.method-steps img:nth-child(' + (i + 1) + ')'));
+    });
   }
-  for (const arrow of ['modeling-to-generation.svg', 'generation-to-training.svg']) {
-    assert.ok(css.includes(arrow));
-    assert.ok(existsSync(resolve(site, 'public/images', arrow)));
-  }
+  assert.ok(existsSync(resolve(site, 'public/images/overview-panels.webp')));
   assert.match(css, /prefers-reduced-motion: no-preference[\s\S]*?diagram-panels[\s\S]*?diagram-arrow-one[\s\S]*?diagram-arrow-two/);
 });
 

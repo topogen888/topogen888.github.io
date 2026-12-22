@@ -66,8 +66,7 @@ img { display: block; max-width: 100%; }
   padding: 10px;
 }
 
-/* The two connectors sit above the unflattened panel boundaries. Their
-   positions and reveal stops are relative to each cropped PowerPoint export. */
+/* Overview has two independent connectors between its three columns. */
 .diagram-motion {
   position: relative;
   isolation: isolate;
@@ -75,7 +74,7 @@ img { display: block; max-width: 100%; }
   --second: 71.7%;
 }
 .diagram-motion img { width: 100%; height: auto; }
-.diagram-motion::before, .diagram-motion::after {
+.feature-figure .diagram-motion::before, .feature-figure .diagram-motion::after {
   content: "";
   position: absolute;
   z-index: 1;
@@ -86,26 +85,36 @@ img { display: block; max-width: 100%; }
   background: #000;
   clip-path: polygon(0 30.64%, 43.13% 30.64%, 43.13% 0, 100% 50%, 43.13% 100%, 43.13% 69.36%, 0 69.36%);
 }
-.diagram-motion::before { left: 27.435%; }
-.diagram-motion::after { left: 71.039%; }
-.method-figure .diagram-motion { --first: 37.65%; --second: 78.72%; }
-.method-figure .diagram-motion::before, .method-figure .diagram-motion::after {
-  top: 44.799%;
-  width: 2.92%;
-  height: 13.926%;
-  clip-path: none;
-  background: center / 100% 100% no-repeat;
-}
-.method-figure .diagram-motion::before { left: 36.141%; background-image: url("../public/images/modeling-to-generation.svg"); }
-.method-figure .diagram-motion::after { left: 77.114%; background-image: url("../public/images/generation-to-training.svg"); }
+.feature-figure .diagram-motion::before { left: 27.435%; }
+.feature-figure .diagram-motion::after { left: 71.039%; }
 
-/* All four animations share one clock. Each arrow starts with its destination. */
+/* These layer bounds use the 2980 × 1192 source canvas. Each layer includes
+   the incoming arrow, including any overlap with the preceding card. */
+.method-steps { aspect-ratio: 2980 / 1192; }
+.method-steps img {
+  position: absolute;
+  left: calc(100% * var(--x) / 2980);
+  top: calc(100% * var(--y) / 1192);
+  width: calc(100% * var(--w) / 2980);
+}
+.method-steps img:nth-child(1) { --x: 21; --y: 21; --w: 1102; }
+.method-steps img:nth-child(2) { --x: 55; --y: 335; --w: 1035; }
+.method-steps img:nth-child(3) { --x: 52; --y: 762; --w: 1036; }
+.method-steps img:nth-child(4) { --x: 1074; --y: 21; --w: 1274; }
+.method-steps img:nth-child(5) { --x: 1143; --y: 419; --w: 1168; }
+.method-steps img:nth-child(6) { --x: 1146; --y: 780; --w: 687; }
+.method-steps img:nth-child(7) { --x: 1803; --y: 808; --w: 509; }
+.method-steps img:nth-child(8) { --x: 2295; --y: 21; --w: 664; }
+.method-steps img:nth-child(9) { --x: 2367; --y: 340; --w: 572; }
+.method-steps img:nth-child(10) { --x: 2361; --y: 457; --w: 576; }
+.method-steps img:nth-child(11) { --x: 2362; --y: 814; --w: 575; }
+
 @media screen and (prefers-reduced-motion: no-preference) {
   .diagram-motion.is-waiting { opacity: 0; }
-  .diagram-motion.is-playing { --cycle: 8s ease-in-out infinite; animation: diagram-loop var(--cycle); }
-  .diagram-motion.is-playing img { animation: diagram-panels var(--cycle); }
-  .diagram-motion.is-playing::before { animation: diagram-arrow-one var(--cycle); }
-  .diagram-motion.is-playing::after { animation: diagram-arrow-two var(--cycle); }
+  .feature-figure .diagram-motion.is-playing { --cycle: 8s ease-in-out infinite; animation: diagram-loop var(--cycle); }
+  .feature-figure .diagram-motion.is-playing img { animation: diagram-panels var(--cycle); }
+  .feature-figure .diagram-motion.is-playing::before { animation: diagram-arrow-one var(--cycle); }
+  .feature-figure .diagram-motion.is-playing::after { animation: diagram-arrow-two var(--cycle); }
 }
 @keyframes diagram-panels {
   0% { clip-path: inset(0 100% 0 0); }
