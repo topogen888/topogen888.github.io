@@ -1,4 +1,5 @@
 import { ArrowDown, CodeXml, FileText, PlayCircle } from 'lucide-react';
+import Script from 'next/script';
 import ResultsGallery from './results-gallery';
 import MoreResultsToggle from './more-results-toggle';
 
@@ -47,6 +48,7 @@ const contributions = [
 export default function Home() {
   return (
     <main>
+      <Script src="diagram-motion.js" />
       <nav className="topbar" aria-label="Primary navigation">
         <a className="brand" href="#top" aria-label="TopoGen home">
           TopoGen
@@ -78,10 +80,11 @@ export default function Home() {
       <section id="overview" className="section section-overview">
         <div className="page-shell">
           <div className="section-heading"><span>01</span><h2>Overview</h2></div>
-          <picture className="diagram-motion">
-            <source media="(prefers-reduced-motion: reduce)" srcSet="images/overview.png" />
-            <img className="feature-figure" src="images/overview-animated.gif" alt="TopoGen overview, revealing the workflow from human demonstration through data generation and policy training" />
-          </picture>
+          <div className="feature-figure">
+            <div className="diagram-motion">
+              <img src="images/overview-panels.webp" width="3080" height="1192" alt="TopoGen turns a single human demonstration into varied robot demonstrations for policy training and cross-domain deployment." />
+            </div>
+          </div>
           <p className="lead">
             TopoGen synthesizes diverse bimanual robotic demonstrations from only one human
             demonstration. A topology graph captures sequential and collaborative skill relations,
@@ -117,10 +120,11 @@ export default function Home() {
         <div className="page-shell">
           <div className="section-heading"><span>03</span><h2>Method</h2></div>
           <p className="section-intro">From temporal structure to multi-solution data and skill-guided policy learning.</p>
-          <picture className="diagram-motion">
-            <source media="(prefers-reduced-motion: reduce)" srcSet="images/method-pipeline.png" />
-            <img className="method-figure" src="images/method-pipeline-animated.gif" alt="TopoGen method pipeline, revealing temporal modeling, data generation, and policy training in sequence" />
-          </picture>
+          <div className="method-figure">
+            <div className="diagram-motion">
+              <img src="images/method-pipeline-panels.webp" width="2980" height="1192" alt="Topology modeling identifies skill dependencies. Scheduling, collision avoidance and augmentation generate data for policy training and evaluation." />
+            </div>
+          </div>
           <div className="contribution-grid">
             {contributions.map((item) => (
               <article key={item.index}>

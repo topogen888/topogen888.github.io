@@ -59,13 +59,71 @@ img { display: block; max-width: 100%; }
 .section-heading span { color: #94a3b8; font-size: 12px; font-weight: 800; letter-spacing: .14em; }
 .section-heading h2 { margin: 0; color: var(--ink); font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -.035em; }
 .feature-figure, .method-figure { width: 100%; border: 1px solid #e6e9ee; border-radius: 18px; background: #fff; box-shadow: 0 18px 55px rgb(15 23 42 / .08); }
-.diagram-motion { display: block; }
 .feature-figure { padding: 14px; }
 .method-figure {
   width: min(100%, 1080px);
   margin: 24px auto 0;
   padding: 10px;
-  object-fit: contain;
+}
+
+/* The two connectors sit above the unflattened panel boundaries. Their
+   positions and reveal stops are relative to each cropped PowerPoint export. */
+.diagram-motion {
+  position: relative;
+  isolation: isolate;
+  --first: 28.1%;
+  --second: 71.7%;
+}
+.diagram-motion img { width: 100%; height: auto; }
+.diagram-motion::before, .diagram-motion::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  top: 49.916%;
+  width: 1.299%;
+  height: 6.711%;
+  background: #000;
+  clip-path: polygon(0 30.64%, 43.13% 30.64%, 43.13% 0, 100% 50%, 43.13% 100%, 43.13% 69.36%, 0 69.36%);
+}
+.diagram-motion::before { left: 27.435%; }
+.diagram-motion::after { left: 71.039%; }
+.method-figure .diagram-motion { --first: 37.65%; --second: 78.72%; }
+.method-figure .diagram-motion::before, .method-figure .diagram-motion::after {
+  top: 44.799%;
+  width: 2.92%;
+  height: 13.926%;
+  clip-path: none;
+  background: center / 100% 100% no-repeat;
+}
+.method-figure .diagram-motion::before { left: 36.141%; background-image: url("../public/images/modeling-to-generation.svg"); }
+.method-figure .diagram-motion::after { left: 77.114%; background-image: url("../public/images/generation-to-training.svg"); }
+
+/* All four animations share one clock. Each arrow starts with its destination. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .diagram-motion.is-waiting { opacity: 0; }
+  .diagram-motion.is-playing { --cycle: 8s ease-in-out infinite; animation: diagram-loop var(--cycle); }
+  .diagram-motion.is-playing img { animation: diagram-panels var(--cycle); }
+  .diagram-motion.is-playing::before { animation: diagram-arrow-one var(--cycle); }
+  .diagram-motion.is-playing::after { animation: diagram-arrow-two var(--cycle); }
+}
+@keyframes diagram-panels {
+  0% { clip-path: inset(0 100% 0 0); }
+  10%, 16% { clip-path: inset(0 calc(100% - var(--first)) 0 0); }
+  29%, 35% { clip-path: inset(0 calc(100% - var(--second)) 0 0); }
+  46%, 100% { clip-path: inset(0); }
+}
+@keyframes diagram-arrow-one {
+  0%, 16% { opacity: 0; transform: translateX(-20%); }
+  21%, 100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes diagram-arrow-two {
+  0%, 35% { opacity: 0; transform: translateX(-20%); }
+  40%, 100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes diagram-loop {
+  0%, 100% { opacity: 0; }
+  4%, 96% { opacity: 1; }
 }
 .contribution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
 .contribution-grid article { display: flex; gap: 16px; padding: 24px; border: 1px solid #e2e6eb; background: #fff; }

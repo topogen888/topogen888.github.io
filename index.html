@@ -15,7 +15,8 @@
   <meta name="twitter:image" content="https://topogen888.github.io/public/topogen-social.png">
   <link rel="canonical" href="https://topogen888.github.io/">
   <link rel="icon" href="public/favicon.svg">
-  <link rel="stylesheet" href="app/globals.css?v=20261207">
+  <link rel="stylesheet" href="app/globals.css?v=20261222">
+  <script defer src="public/diagram-motion.js?v=20261222"></script>
 </head>
 <body>
   <main>
@@ -48,10 +49,11 @@
     <section id="overview" class="section section-overview">
       <div class="page-shell">
         <div class="section-heading"><span>01</span><h2>Overview</h2></div>
-        <picture class="diagram-motion">
-          <source media="(prefers-reduced-motion: reduce)" srcset="public/images/overview.png?v=20261019">
-          <img class="feature-figure" src="public/images/overview-animated.gif?v=20261019" alt="TopoGen overview, revealing the workflow from human demonstration through data generation and policy training">
-        </picture>
+        <div class="feature-figure">
+          <div class="diagram-motion">
+            <img src="public/images/overview-panels.webp" width="3080" height="1192" alt="TopoGen turns a single human demonstration into varied robot demonstrations for policy training and cross-domain deployment.">
+          </div>
+        </div>
         <p class="lead">TopoGen synthesizes diverse bimanual robotic demonstrations from only one human demonstration. A topology graph captures sequential and collaborative skill relations, then adapts arm assignment, execution order, and collision avoidance to new asset layouts.</p>
         <div class="subsection-title"><span>Challenge</span><h3>Why bimanual data generation is difficult</h3></div>
         <div class="challenge-grid">
@@ -76,10 +78,11 @@
       <div class="page-shell">
         <div class="section-heading"><span>03</span><h2>Method</h2></div>
         <p class="section-intro">From temporal structure to multi-solution data and skill-guided policy learning.</p>
-        <picture class="diagram-motion">
-          <source media="(prefers-reduced-motion: reduce)" srcset="public/images/method-pipeline.png?v=20261019">
-          <img class="method-figure" src="public/images/method-pipeline-animated.gif?v=20261019" alt="TopoGen method pipeline, revealing temporal modeling, data generation, and policy training in sequence">
-        </picture>
+        <div class="method-figure">
+          <div class="diagram-motion">
+            <img src="public/images/method-pipeline-panels.webp" width="2980" height="1192" alt="Topology modeling identifies skill dependencies. Scheduling, collision avoidance and augmentation generate data for policy training and evaluation.">
+          </div>
+        </div>
         <div class="contribution-grid">
           <article><span>A</span><div><h3>Topology Graph Modeling</h3><p>Extracts contact-rich skills and encodes their sequential and collaborative relations as structured temporal guidance.</p></div></article>
           <article><span>B</span><div><h3>Multi-Solution Generation</h3><p>Combines cross-arm skill transposition with proactive spatiotemporal avoidance to adapt demonstrations to new layouts.</p></div></article>

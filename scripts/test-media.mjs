@@ -365,15 +365,23 @@ test('all scene recordings have matching viewer metadata and both entries share 
   assert.match(original, /both simulation and real-world environments\.$/);
 });
 
-test('paper diagrams use animated GIFs with static reduced-motion fallbacks', () => {
-  const html = readFileSync(resolve(site, 'index.html'), 'utf8');
-  const react = readFileSync(resolve(site, 'app/page.tsx'), 'utf8');
-  for (const name of ['overview', 'method-pipeline']) {
-    assert.ok(existsSync(resolve(site, `public/images/${name}.png`)));
-    assert.ok(existsSync(resolve(site, `public/images/${name}-animated.gif`)));
-    assert.match(html, new RegExp(`prefers-reduced-motion: reduce[\\s\\S]*?${name}\\.png[\\s\\S]*?${name}-animated\\.gif`));
-    assert.match(react, new RegExp(`prefers-reduced-motion: reduce[\\s\\S]*?${name}\\.png[\\s\\S]*?${name}-animated\\.gif`));
+test('paper diagrams load layered artwork and only animate with motion enabled', () => {
+  const css = readFileSync(resolve(site, 'app/globals.css'), 'utf8');
+  for (const entry of ['index.html', 'app/page.tsx']) {
+    const page = readFileSync(resolve(site, entry), 'utf8');
+    assert.match(page, /diagram-motion\.js/);
+    assert.doesNotMatch(page, /-animated\.gif/);
+    for (const name of ['overview', 'method-pipeline']) {
+      const file = 'images/' + name + '-panels.webp';
+      assert.ok(page.includes(file));
+      assert.ok(existsSync(resolve(site, 'public', file)));
+    }
   }
+  for (const arrow of ['modeling-to-generation.svg', 'generation-to-training.svg']) {
+    assert.ok(css.includes(arrow));
+    assert.ok(existsSync(resolve(site, 'public/images', arrow)));
+  }
+  assert.match(css, /prefers-reduced-motion: no-preference[\s\S]*?diagram-panels[\s\S]*?diagram-arrow-one[\s\S]*?diagram-arrow-two/);
 });
 
 test('category, task, and example selection start all non-temporal videos muted', async () => {
