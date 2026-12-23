@@ -7,22 +7,21 @@
     // All layers share one timeline. Each includes its incoming connector.
     const layers = [...diagram.querySelectorAll('img')];
     const interval = 1000;
+    const wipe = 600;
     const duration = (layers.length - 1) * interval + 5000;
     const timing = { duration, iterations: Infinity };
+    // Move only the bottom clip edge. Artwork above it stays fully opaque.
+    const hidden = 'inset(0 0 100% 0)';
+    const shown = 'inset(0 0 0% 0)';
     layers.forEach((layer, i) => {
       const start = i * interval;
       layer.animate([
-        { opacity: 0, offset: 0 },
-        { opacity: 0, offset: start / duration, easing: 'ease-in-out' },
-        { opacity: 1, offset: (start + 500) / duration },
-        { opacity: 1, offset: 1 },
+        { clipPath: hidden, offset: 0 },
+        { clipPath: hidden, offset: start / duration },
+        { clipPath: shown, offset: (start + wipe) / duration },
+        { clipPath: shown, offset: 1 },
       ], timing);
     });
-    diagram.animate([
-      { opacity: 1, offset: 0 },
-      { opacity: 1, offset: 1 - 400 / duration },
-      { opacity: 0, offset: 1 },
-    ], timing);
   }
 
   function updateMethod(diagram) {

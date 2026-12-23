@@ -48,7 +48,7 @@ const contributions = [
 export default function Home() {
   return (
     <main>
-      <Script src="diagram-motion.js" />
+      <Script src="diagram-motion.js?v=20261222-wipe" />
       <nav className="topbar" aria-label="Primary navigation">
         <a className="brand" href="#top" aria-label="TopoGen home">
           TopoGen
